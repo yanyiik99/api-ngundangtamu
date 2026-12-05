@@ -17,6 +17,15 @@ export interface SecurityConfig {
   rateLimitMax: number;
 }
 
+export interface R2Config {
+  accountId: string;
+  accessKeyId: string;
+  secretAccessKey: string;
+  bucketName: string;
+  endpoint: string;
+  publicUrl: string;
+}
+
 export const databaseConfig = registerAs('database', (): DatabaseConfig => ({
   host: process.env.DB_HOST ?? 'localhost',
   port: Number(process.env.DB_PORT ?? 5432),
@@ -33,3 +42,20 @@ export const securityConfig = registerAs('security', (): SecurityConfig => ({
   rateLimitTtlMs: Number(process.env.RATE_LIMIT_TTL_MS ?? 60000),
   rateLimitMax: Number(process.env.RATE_LIMIT_MAX ?? 100),
 }));
+
+export const r2Config = registerAs('r2', (): R2Config => {
+  const accountId = process.env.R2_ACCOUNT_ID ?? '';
+  const endpoint =
+    process.env.R2_ENDPOINT ||
+    (accountId ? `https://${accountId}.r2.cloudflarestorage.com` : '');
+  const publicUrl = (process.env.R2_PUBLIC_URL ?? '').replace(/\/+$/, '');
+
+  return {
+    accountId,
+    accessKeyId: process.env.R2_ACCESS_KEY_ID ?? '',
+    secretAccessKey: process.env.R2_SECRET_ACCESS_KEY ?? '',
+    bucketName: process.env.R2_BUCKET_NAME ?? '',
+    endpoint,
+    publicUrl,
+  };
+});

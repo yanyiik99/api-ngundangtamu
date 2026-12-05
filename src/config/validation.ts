@@ -89,6 +89,30 @@ class EnvironmentVariables {
   @Min(1)
   @Max(100000)
   RATE_LIMIT_MAX: number = 100;
+
+  @IsOptional()
+  @IsString()
+  R2_ACCOUNT_ID?: string;
+
+  @IsOptional()
+  @IsString()
+  R2_ACCESS_KEY_ID?: string;
+
+  @IsOptional()
+  @IsString()
+  R2_SECRET_ACCESS_KEY?: string;
+
+  @IsOptional()
+  @IsString()
+  R2_BUCKET_NAME?: string;
+
+  @IsOptional()
+  @IsString()
+  R2_ENDPOINT?: string;
+
+  @IsOptional()
+  @IsString()
+  R2_PUBLIC_URL?: string;
 }
 
 export function validateEnv(config: Record<string, unknown>) {

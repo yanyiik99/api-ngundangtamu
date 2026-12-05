@@ -7,8 +7,13 @@ import { HttpLoggerMiddleware } from './common/middleware/http-logger.middleware
 import { RateLimitMiddleware } from './common/middleware/rate-limit.middleware';
 import { RequestIdMiddleware } from './common/middleware/request-id.middleware';
 import { SecurityHeadersMiddleware } from './common/middleware/security-headers.middleware';
-import { databaseConfig, securityConfig } from './config/configuration';
+import {
+  databaseConfig,
+  r2Config,
+  securityConfig,
+} from './config/configuration';
 import { validateEnv } from './config/validation';
+import { StorageModule } from './modules/storage/storage.module';
 import { UsersModule } from './modules/users/users.module';
 import { PrismaModule } from './prisma/prisma.module';
 
@@ -16,12 +21,13 @@ import { PrismaModule } from './prisma/prisma.module';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
-      load: [databaseConfig, securityConfig],
+      load: [databaseConfig, securityConfig, r2Config],
       validate: validateEnv,
     }),
     CommonModule,
     PrismaModule,
     UsersModule,
+    StorageModule,
   ],
   controllers: [AppController],
   providers: [AppService],
